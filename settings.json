@@ -1,0 +1,357 @@
+{
+ "about": "Declared settings of the tender scenarios. Money is in local price units (LPU): 1 LPU is the delivered price of one reference girder from host-market local supply. Ranges are uniform unless 'dist' says otherwise. 'anchor' names the evidence register item or reference result that informs the range; 'declared' means no source holds the value and the range is a scenario setting.",
+ "currency_unit": "LPU",
+ "package": {
+  "N": {
+   "dist": "loguniform",
+   "low": 16,
+   "high": 1800,
+   "unit": "girders",
+   "anchor": "bridge packages of the reference project 16 to 810 girders; project 1749 (plan) and 1797 (reported)"
+  },
+  "r_e": {
+   "low": 2.5,
+   "high": 7.5,
+   "unit": "girders per day",
+   "anchor": "EV08 half-width span of 5 girders per day; range half to one and a half spans"
+  },
+  "T0": {
+   "low": 180,
+   "high": 540,
+   "unit": "days",
+   "anchor": "declared; the reference set-up span is 148 to 223 days"
+  },
+  "p_envelope": {
+   "value": 0.8,
+   "unit": "probability",
+   "anchor": "declared; spans of the reference family lie within 24.5 m to 31.5 m"
+  },
+  "K_adapt": {
+   "low": 3,
+   "high": 8,
+   "unit": "LPU per tooling set",
+   "anchor": "declared"
+  },
+  "T_adapt": {
+   "low": 60,
+   "high": 120,
+   "unit": "days",
+   "anchor": "declared"
+  },
+  "T_appr": {
+   "low": 30,
+   "high": 90,
+   "unit": "days",
+   "anchor": "declared; design acceptance and contract start"
+  }
+ },
+ "shipment": {
+  "p_corridor": {
+   "value": 0.75,
+   "unit": "probability",
+   "anchor": "declared; road corridor admits 30 m units within the 95 t handling rating (EV23)"
+  },
+  "f_sea": {
+   "low": 0.04,
+   "high": 0.35,
+   "unit": "LPU per girder",
+   "anchor": "declared"
+  },
+  "f_land": {
+   "low": 0.03,
+   "high": 0.15,
+   "unit": "LPU per girder",
+   "anchor": "declared; port handling and inland heavy haul"
+  },
+  "T_transit": {
+   "low": 20,
+   "high": 60,
+   "unit": "days",
+   "anchor": "declared"
+  },
+  "tau": {
+   "low": 0.0,
+   "high": 0.1,
+   "unit": "share of customs value",
+   "anchor": "declared"
+  },
+  "L_O": {
+   "dist": "integer",
+   "low": 1,
+   "high": 5,
+   "unit": "spare origin lines",
+   "anchor": "EV11 five lines at the reference yard"
+  },
+  "F_ship": {
+   "low": 1,
+   "high": 4,
+   "unit": "LPU",
+   "anchor": "declared; export dossier, approvals and sea-fastening design"
+  },
+  "k_pack": {
+   "low": 0.02,
+   "high": 0.06,
+   "unit": "LPU per girder",
+   "anchor": "declared"
+  },
+  "d_t": {
+   "low": 0.005,
+   "high": 0.02,
+   "unit": "share of girders replaced after transit",
+   "anchor": "declared"
+  }
+ },
+ "production": {
+  "c_O": {
+   "low": 0.4,
+   "high": 0.7,
+   "unit": "LPU per girder",
+   "anchor": "declared; origin production cost"
+  },
+  "c_C": {
+   "low": 0.45,
+   "high": 0.75,
+   "unit": "LPU per girder",
+   "anchor": "declared; production cost of a relocated cell with host inputs"
+  },
+  "c_H": {
+   "low": 0.55,
+   "high": 0.8,
+   "unit": "LPU per girder",
+   "anchor": "declared; licensee production cost with transferred tooling"
+  },
+  "mu_H": {
+   "low": 0.08,
+   "high": 0.15,
+   "unit": "share",
+   "anchor": "declared; licensee mark-up"
+  },
+  "rho": {
+   "low": 0.02,
+   "high": 0.06,
+   "unit": "LPU per girder",
+   "anchor": "declared; royalty"
+  },
+  "mu_star": {
+   "low": 0.08,
+   "high": 0.15,
+   "unit": "share of revenue",
+   "anchor": "declared; exporter required contribution margin"
+  },
+  "r_line": {
+   "value": 0.8,
+   "unit": "girders per line per day",
+   "anchor": "EV52/EV11 achieved output per line"
+  },
+  "y_fp": {
+   "low": 0.96,
+   "high": 0.99,
+   "unit": "first-pass acceptance yield",
+   "anchor": "declared"
+  },
+  "c_rework": {
+   "value": 0.2,
+   "unit": "LPU per reworked girder",
+   "anchor": "declared"
+  }
+ },
+ "cell": {
+  "I_line": {
+   "low": 30,
+   "high": 80,
+   "unit": "LPU per line",
+   "anchor": "EV67/EV11 7.2 million RMB per line; the ratio to the local girder price is declared"
+  },
+  "s_site": {
+   "low": 0.25,
+   "high": 0.45,
+   "unit": "site-bound share of investment",
+   "anchor": "declared; 77% of set-up activity-days are site-bound (reference result)"
+  },
+  "reloc": {
+   "low": 0.1,
+   "high": 0.25,
+   "unit": "share of transferable value per relocation",
+   "anchor": "declared"
+  },
+  "Q_life": {
+   "low": 700,
+   "high": 1500,
+   "unit": "girders per line over the asset life",
+   "anchor": "reference campaign 359 girders per line (EV06/EV11); plan 5.3.9 states reuse on later projects"
+  },
+  "F_mob": {
+   "low": 5,
+   "high": 20,
+   "unit": "LPU",
+   "anchor": "declared; mobilisation, commissioning and training"
+  },
+  "m_ov": {
+   "low": 0.3,
+   "high": 1.5,
+   "unit": "LPU per month",
+   "anchor": "declared; exporter oversight team"
+  },
+  "T_setup": {
+   "low": 148,
+   "high": 223,
+   "unit": "days",
+   "anchor": "reference set-up: 148 days to commissioning; 223 days from levelling to services"
+  },
+  "L_max": {
+   "value": 5,
+   "unit": "lines",
+   "anchor": "EV11"
+  }
+ },
+ "licence": {
+  "K_set": {
+   "low": 8,
+   "high": 20,
+   "unit": "LPU per formwork and pedestal set",
+   "anchor": "declared"
+  },
+  "F_lic": {
+   "low": 3,
+   "high": 10,
+   "unit": "LPU",
+   "anchor": "declared; process package and training"
+  },
+  "T_tool": {
+   "low": 60,
+   "high": 120,
+   "unit": "days",
+   "anchor": "declared; tooling fabrication and delivery"
+  },
+  "T_inst": {
+   "value": 57,
+   "unit": "days",
+   "anchor": "reference equipment installation and commissioning"
+  },
+  "T_qual": {
+   "low": 14,
+   "high": 45,
+   "unit": "days",
+   "anchor": "declared; qualification lot"
+  },
+  "r_set": {
+   "low": 0.5,
+   "high": 0.8,
+   "unit": "girders per set per day",
+   "anchor": "declared; bounded above by the achieved ring-line rate"
+  },
+  "k_max": {
+   "dist": "integer",
+   "low": 2,
+   "high": 5,
+   "unit": "sets",
+   "anchor": "declared; host plant capacity"
+  }
+ },
+ "local": {
+  "P_L": {
+   "value": 1.0,
+   "unit": "LPU per girder",
+   "anchor": "unit of account"
+  },
+  "T_L": {
+   "low": 60,
+   "high": 150,
+   "unit": "days",
+   "anchor": "declared; conventional yard mobilisation"
+  },
+  "W_bed": {
+   "value": 10,
+   "unit": "days per fixed bed cycle",
+   "anchor": "EV27/EV51 fixed pedestals over planned output"
+  },
+  "B_max": {
+   "low": 30,
+   "high": 100,
+   "unit": "fixed beds",
+   "anchor": "declared; host land and plant limit"
+  },
+  "host_buffer": {
+   "value": 0.1,
+   "unit": "share",
+   "anchor": "declared; host sizing slack"
+  }
+ },
+ "delay": {
+  "delta_B": {
+   "low": 0.001,
+   "high": 0.004,
+   "unit": "LPU per girder per day late",
+   "anchor": "declared; buyer delay cost"
+  },
+  "ell": {
+   "low": 0.0005,
+   "high": 0.001,
+   "unit": "share of contract value per day",
+   "anchor": "declared; liquidated damages"
+  },
+  "ld_cap": {
+   "value": 0.1,
+   "unit": "share of contract value",
+   "anchor": "declared"
+  },
+  "T_reproc": {
+   "low": 60,
+   "high": 120,
+   "unit": "days",
+   "anchor": "declared; re-procurement after an infeasible award"
+  },
+  "late_tolerance": {
+   "value": 14,
+   "unit": "days",
+   "anchor": "declared; lateness counted as a delivery failure"
+  }
+ },
+ "uncertainty_base": {
+  "sd_cost": 0.1,
+  "sd_fx": 0.08,
+  "sd_freight": 0.25,
+  "sd_setup": 0.1,
+  "sd_tool": 0.15,
+  "sd_transit": 0.2,
+  "sd_appr": 0.15,
+  "sd_TL": 0.1,
+  "rate_low": 0.85,
+  "rate_high": 1.1,
+  "sd_local_price": 0.05,
+  "anchor": "declared"
+ },
+ "uncertainty_stress": {
+  "sd_fx": 0.15,
+  "corr_fx_freight": 0.5,
+  "sd_setup": 0.3,
+  "setup_shift": 0.1,
+  "ramp_low": 20,
+  "ramp_high": 60,
+  "ramp_rate": 0.5,
+  "p_requal": 0.15,
+  "requal_low": 30,
+  "requal_high": 90,
+  "voyage_low": 8,
+  "voyage_high": 24,
+  "congestion_mean": 10,
+  "congestion_sd": 0.8,
+  "oversight_exponent": 0.5,
+  "anchor": "declared; phenomena absent from the decision model"
+ },
+ "evaluation": {
+  "realisations": 200,
+  "dev_seeds": "1-1000",
+  "test_seeds": "100001-101000",
+  "stress": "the test instances scored under the stress truth"
+ },
+ "generator_design": {
+  "criterion": "Ranges were set on 300 design tenders (seeds 500001-500300, disjoint from development and test seeds) so that each export mode is the realised best supply option in at least 10% of tenders and local supply remains the most frequent best option. No decision rule was scored in this step.",
+  "design_shares": {
+   "LOC": 0.58,
+   "SHIP": 0.116,
+   "CELL": 0.182,
+   "LIC": 0.123
+  }
+ }
+}

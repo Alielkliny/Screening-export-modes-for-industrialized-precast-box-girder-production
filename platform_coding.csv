@@ -1,0 +1,39 @@
+element_id,layer,element,source,class,transfer_form,ship,cell,licence,coding_note
+E01,product,Small box girder cross-section family (middle and edge girders),plan 5.3 Table 5.3-1; plan 5.3.8 Table 5.3-11 rows 9-12,V,product,girder,tooling,tooling,Two cross-section types; the girder count per span follows the deck width (10 full width; 5 half width)
+E02,product,Span length within the tooling envelope (24.5 m to 31.5 m),plan Table 5.3-1; Table 5.3-11 row 24; Table 5.3-11 row 5,V,product,girder,tooling,tooling,Spans of the reference family range from 24.5 m to 31 m; curing rooms accept girders up to 31.5 m; pedestals are of the 30 m class
+E03,product,Girder structural design for the receiving bridge (reinforcement and prestress layout),plan 1.1.1; plan 5.3.6.2 (design drawings on the girder record),R,knowledge,design,design,design,Design follows the bridge and the governing code and needs review by the receiving engineer
+E04,product,Mix of middle and edge girders per span,plan 5.3.1.2,V,product,girder,tooling,tooling,Three middle-girder lines and two edge-girder lines match the half-width span of five girders
+E05,process,CNC rebar processing (stirrup bender and bending center),plan 5.3.5.1 Table 5.3-6; slide 14,C,asset,stays,moves,procedure,Machines and procedures are independent of the bridge
+E06,process,Integral cage tying on jigs (bottom-web and top-slab jigs),plan 5.3.5.2; slide 14,V,asset,stays,moves,moves,Jig geometry follows the cross-section and span
+E07,process,Inner formwork assembly and placement,plan 5.3.5.3; slide 18,V,asset,stays,moves,moves,Inner formwork is of the 30 m class
+E08,process,Casting by torpedo ladle and bridge distributor,plan 5.3.5.4; slide 17,C,asset,stays,moves,procedure,Ladle volume and distributor operation do not depend on the bridge
+E09,process,Controlled curing cycle (heat-hold-cool to 85% of design strength),plan 5.3.5.5; slide 19,V,knowledge,stays,moves,procedure,The cycle is set by mix and climate; the plan specifies steam at 60 degC and the operator reports air-source curing at 45-50 degC
+E10,process,Intelligent tensioning and grouting,plan 5.3.5.6; slide 19,C,asset,stays,moves,moves,Procedure and equipment are common; the tendon forces come from the design (E03)
+E11,process,Transverse transfer and storage of girders,plan 5.3.5.7; slide 21,C,asset,stays,moves,procedure,Shuttle cars and gantries handle any girder within the rated mass
+E12,process,Takt production of one girder per line per day,plan 5.3.9; slide 8,C,knowledge,stays,moves,procedure,The takt is a property of the line configuration
+E13,tooling,Moving pedestals with travel drives (20 units),plan Table 5.3-11 rows 5-8; Table 2.3-8 row 4,V,asset,stays,moves,moves,Pedestals are steel units of the 30 m class that can be relocated
+E14,tooling,Hydraulic outer formwork with PLC control (3 middle and 2 edge sets),plan Table 5.3-11 rows 9-14; slide 23,V,asset,stays,moves,moves,Formwork is specific to the cross-section; interchangeable modules adjust the length
+E15,tooling,Mechanical inner formwork (5 sets) and stripping frames,plan Table 5.3-11 rows 15-16,V,asset,stays,moves,moves,Inner formwork is specific to the cross-section
+E16,tooling,Attached vibration control (62 variable-frequency vibrators),plan Table 5.3-11 row 17,C,asset,stays,moves,moves,Vibration control is independent of the bridge
+E17,tooling,Torpedo ladles (2 x 3 m3) with track and dispatch system,plan Table 5.3-11 rows 1-3 and 8,C,asset,stays,moves,none,Track length depends on the distance to the batching plant
+E18,tooling,Bridge distributors (23.7 m and 16.7 m spans) with runway,plan Table 5.3-11 rows 4-7,C,asset,stays,moves,none,Distributor spans match the 25 m and 18 m bays of the shed
+E19,tooling,Curing rooms (5 x 35 m) with curing control units,plan Table 5.3-11 rows 18 and 21-24; slide 23,C,asset,stays,moves,moves,Rooms and controls are relocatable units
+E20,tooling,Battery shuttle cars with servo synchronisation,plan Table 5.3-11 row 19; slide 23,C,asset,stays,moves,none,Shuttle cars run on the pedestal track
+E21,tooling,Gantry cranes (1 x 160 t transfer; 2 x 95 t storage; 2 x 10 t) and 10 t bridge cranes,plan 5.3.3; Table 2.3-8 rows 6-9,C,asset,stays,moves,none,Crane ratings fix the handled mass
+E22,tooling,Steel shed (18 m + 2.5 m + 25 m bays),plan 5.3.4,V,asset,stays,moves,none,The steel frame can be re-erected; its length follows the site
+E23,site,Ground improvement (deep compaction piles and dynamic compaction),plan 2.1 appendix Tables 19-20; plan 5.3.2.1,R,site,stays,rebuilt,host plant,Treatment depends on the ground of each site
+E24,site,Shed foundations and bedding,plan appendix 6.1.2-6.1.3,R,site,stays,rebuilt,host plant,Foundations are cast in place
+E25,site,Track foundations (production lines; return; transfer gantry; shuttle),plan appendix 6.1.2-6.1.4,R,site,stays,rebuilt,host plant,Foundations are cast in place
+E26,site,Storage pedestal and storage gantry foundations,plan appendix 6.1.6 and 8.1.6,R,site,stays,rebuilt,host plant,Foundations are cast in place
+E27,site,Floor slabs and haul roads,plan appendix 6.1.5 and 6.1.7,V,site,stays,rebuilt,host plant,Slab thickness is standard and the plan area follows the site
+E28,site,Power; water; drainage and network services,plan 5.3.7; plan 6.1,V,site,stays,rebuilt,host plant,Services follow the site layout
+E29,site,Yard layout and footprint (ring line; storage; access),plan 4.4; slide 7,R,site,stays,rebuilt,host plant,Layout follows land and access at each site
+E30,site,Concrete supply from a dedicated batching line,plan 2.2.3; plan 5.1,V,site,stays,local supply,host plant,The cell or host plant needs a local batching source of equivalent capacity
+E31,information,Girder identity and record (QR code with 11 fields),plan 5.3.6; slide 13,C,knowledge,moves,moves,moves,The record schema is common; parties named in it change with each project
+E32,information,Process data capture (tensioning; grouting; curing sensors; RFID positioning),slide 28; plan 5.3.5.6,C,knowledge,moves,moves,moves,Data capture travels with the equipment and software
+E33,information,Integrated management platform and digital twin,slide 28; plan Table 5.3-11 row 20,V,knowledge,stays,moves,moves,Software is common; configuration follows the yard
+E34,information,Acceptance standard and inspection points,plan 1.1.5-1.1.6; plan 9.2,R,knowledge,mapped,mapped,mapped,Acceptance follows the code of the receiving jurisdiction
+E35,information,Quality management system and responsibility registration,plan 9.1,V,knowledge,moves,moves,moves,The system is common; named approvers change with each project
+E36,organization,Station-based specialized crews,plan 5.3.9 (principle); slide 13,C,knowledge,stays,trained,trained,Crew roles are fixed by station
+E37,organization,Worker training and skill-upgrading station,slide 26,C,knowledge,stays,moves,moves,Training content is common
+E38,organization,Supplier installation; commissioning and operator training,plan 5.3.8,C,knowledge,stays,moves,moves,The line supplier installs and commissions the equipment and trains the crews

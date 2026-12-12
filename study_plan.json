@@ -1,0 +1,113 @@
+{
+  "description": {
+    "question": "For a foreign bridge girder package, which supply mode (host local supply, finished-girder shipment, relocatable ring-line production cell, licensed host manufacture) gives the lowest buyer installed cost per accepted girder while meeting the delivery deadline and the exporter's required contribution margin?",
+    "decision_served": "The mode an exporter of an industrialised box-girder production system offers, and the mode a buyer accepts, for one tender.",
+    "data": "Reference production system: documented records of the Charao ring-line yard (plan, drawings, operator presentation). Tenders: generated instances from pipeline/settings.json, money in local price units.",
+    "split": "Development tenders: seeds 1-1000. Test tenders: seeds 100001-101000, sealed until the design is frozen. Generator design tenders: seeds 500001-500300, used only to set the instance ranges, with no rule scored. Second attempt: development tenders 1-1000 and 200001-203000; test tenders 300001-303000, sealed until the second design is frozen.",
+    "test_seeds": [
+      "100001-101000 (first attempt, used once)",
+      "300001-303000 (second attempt)"
+    ],
+    "notes": "Every rule decides from the bid-time dossier only and is scored on 200 realisations it never sees. The base truth adds the declared uncertainty; the stress truth adds learning ramp-up, requalification after a rejected first lot, heavier set-up delay, correlated exchange-rate and freight shocks, voyage lumping, port congestion and oversight cost that grows with line count, none of which the proposed model contains. Batch 1 varied the schedule buffer beta (0, 0.10, 0.20). Batch 2 varied the screens at beta 0.10 (margin floor at half the required margin; 14 days of schedule slack; cheapest feasible capacity). Rivals share the capacity-sizing step and the corridor fact of the dossier. The break-even rule is built from the mean dossier of the development tenders. A fifth rival, total cost of ownership (every cost component and the bid-time delay cost, with no schedule or margin screen), was added on development data after batch 1; on development data it has lower regret and about three times the failure rate of every proposed variant. Freeze rule: the frozen design is the variant at the knee of the development regret-failure curve of batch 1 (largest distance from the line joining the two extreme variants), unless a batch-2 variant leads it on both main metrics. Frozen design: beta 0.10, smallest capacity meeting the buffered schedule, margin floor equal to the required margin, no slack.",
+    "frozen_design": {
+      "rule": "risk",
+      "lam": 0.03,
+      "K": 200
+    },
+    "rival_sources": {
+      "factory_price": "practice baseline: comparison of quoted unit prices at the factory gate, the lowest-price logic of tender selection (Wong, Holt and Harris 2000, Construction Management and Economics, doi 10.1080/014461900433050; Hatush and Skitmore 1997, doi 10.1080/014461997373088)",
+      "factory_only": "proxy: the factory-only evaluation named in the study proposal (production price and production capacity, no route, acceptance or set-up lead time)",
+      "landed_cost": "established: total landed cost of offshore sourcing (Platts and Song 2010, doi 10.1108/13598541011054689)",
+      "breakeven": "proxy: classical cost-volume break-even rule on mean development dossier values",
+      "tco": "established: total cost of ownership (Ellram 1995, doi 10.1108/09600039510099928)"
+    },
+    "first_attempt": {
+      "frozen_design": {
+        "beta": 0.1,
+        "margin_frac": 1.0,
+        "slack": 0.0,
+        "size_rule": "smallest"
+      },
+      "test_seeds": "100001-101000",
+      "units": 1000,
+      "test_look": 1,
+      "verdict": "no lead over every rule on both main metrics",
+      "result": "led all five rules on failure; on regret not significant against landed cost (Holm p 0.360) and behind total cost of ownership"
+    },
+    "second_attempt": {
+      "date": "2026-11-24",
+      "design_family": "risk-aware screening: each option of the dossier is simulated 200 times at bid time from the declared base uncertainty (draws independent of the scoring draws); the rule picks the option with the lowest expected buyer installed cost plus lam x its simulated failure probability; a shipment outside the corridor is not offered",
+      "disclosure": "the bid-time simulation draws from the same declared base uncertainty that generates the base-truth outcomes; the stress truth adds phenomena the rule does not contain",
+      "development_tenders": "seeds 1-1000 (batches 3 and 4) and 200001-203000 (batch 5); no test seed scored",
+      "tries": {
+        "batch3": [
+          "lam 0.01",
+          "lam 0.02",
+          "lam 0.03"
+        ],
+        "batch4": [
+          "lam 0.04",
+          "lam 0.05",
+          "lam 0.07"
+        ],
+        "batch5": [
+          "lam 0.03",
+          "lam 0.04",
+          "lam 0.05 on seeds 200001-203000"
+        ]
+      },
+      "freeze_rule": "among the variants that pass the win gate on the 3,000 development tenders of batch 5, the variant whose weakest comparison (largest p over the 10 main comparisons) is strongest on all 4,000 development tenders pooled",
+      "freeze_evidence": "lam 0.03: weakest p 0.00015 (failure, break-even); lam 0.04: weakest p 0.00030 (regret, total cost of ownership); lam 0.05 fails the gate against total cost of ownership on regret",
+      "test_seeds": "300001-303000",
+      "units": 3000,
+      "capacity": "The risk-aware rule evaluates every capacity of each mode through its bid-time simulation. The five rivals keep the first-attempt step: the smallest capacity meeting the bid-time deadline. The first-attempt note that rivals share the capacity-sizing step of the proposed method holds for the first attempt only.",
+      "miss_policy": "A miss on the second test is reported as found, together with the first look. There is no third look.",
+      "replication_check": "Before the look, the frozen design is scored on untouched development blocks 400001-403000, 600001-603000 and 700001-703000; if any block misses the gate, the declared test size is raised from a bootstrap on those blocks and the weight is not re-picked.",
+      "replication_result": "frozen lam 0.03 passed the win gate on all three untouched development blocks (results/attempt2/dev_gate_400001, dev_gate_600001, dev_gate_700001); the declared test size stays at 3,000 tenders"
+    }
+  },
+  "proposed": "proposed",
+  "practice": "factory_price",
+  "rivals": [
+    "factory_price",
+    "factory_only",
+    "landed_cost",
+    "breakeven",
+    "tco"
+  ],
+  "metrics": [
+    {
+      "name": "regret",
+      "direction": "lower",
+      "role": "main",
+      "tolerance": null,
+      "score_definition": "Mean over 200 base-truth realisations of 100 x (realised buyer cost per accepted girder of the chosen option minus the lowest realised buyer cost among technically feasible options) / that lowest cost."
+    },
+    {
+      "name": "failure",
+      "direction": "lower",
+      "role": "main",
+      "tolerance": null,
+      "score_definition": "Percentage of 200 base-truth realisations in which the chosen option is technically infeasible, delivers the last girder more than 14 days after the deadline, or leaves the exporter a negative contribution."
+    },
+    {
+      "name": "regret_stress",
+      "direction": "lower",
+      "role": "secondary",
+      "tolerance": 0.0,
+      "score_definition": "As regret, under the stress truth on the same tenders."
+    },
+    {
+      "name": "failure_stress",
+      "direction": "lower",
+      "role": "secondary",
+      "tolerance": 0.0,
+      "score_definition": "As failure, under the stress truth on the same tenders."
+    }
+  ],
+  "units": 3000,
+  "runs_per_method": null,
+  "dependence": "independent",
+  "data_origin": "generated",
+  "alpha": 0.05
+}
